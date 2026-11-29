@@ -20,10 +20,27 @@ public class Scenario2 : MonoBehaviour, IUseTween
     [SerializeField] private Transform case2Target2;
     [SerializeField] private float case2Duration = 1;
 
+    [Header("Case 3")]
+    [SerializeField] private float case3Duration = 1;
+
+    [Header("Case 4")]
+    [SerializeField] private Transform case4Target1;
+    [SerializeField] private Transform case4Target2;
+    [SerializeField] private float case4Duration = 1;
+
+    [Header("Case 5")]
+    [SerializeField] private Transform case5Target1;
+    [SerializeField] private Transform case5Target2;
+    [SerializeField] private float case5Duration = 1;
+
     private Vector3 cube1Start;
     private Vector3 cube2Start;
     private Vector3 cube1StartScale;
     private Vector3 cube2StartScale;
+    
+    private Vector3 stretchScale = new Vector3(0.8f, 1.2f, 0.8f);
+    private Vector3 squashScale = new Vector3(1.2f, 0.8f, 1.2f);
+
 
     private Sequence case1Sequence;
     private Sequence case2Sequence;
@@ -92,10 +109,15 @@ public class Scenario2 : MonoBehaviour, IUseTween
 
         case1Sequence = DOTween.Sequence();
 
-        case1Sequence.Append(cube1.DOMove(case1Target1.position, case1Duration));
-        case1Sequence.Join(cube2.DOMove(case1Target2.position, case1Duration));
+        case1Sequence.Append(cube1.DOJump(case1Target1.position, 2, 1, case1Duration));
+        case1Sequence.Join(cube1.transform.DOScale(stretchScale, case1Duration / 2));
 
-        
+        case1Sequence.Append(cube1.transform.DOScale(cube1StartScale, case1Duration / 2));
+
+        case1Sequence.Append(cube2.DOJump(case1Target2.position, 2, 1, case1Duration));
+        case1Sequence.Join(cube2.transform.DOScale(stretchScale, case1Duration / 2));
+
+        case1Sequence.Append(cube2.transform.DOScale(cube2StartScale, case1Duration / 2));
     }
 
     private void StartCase2()
@@ -115,6 +137,12 @@ public class Scenario2 : MonoBehaviour, IUseTween
 
         case2Sequence.Append(cube1.DOMove(case2Target1.position, case2Duration));
         case2Sequence.Join(cube2.DOJump(case2Target2.position, 2, 1, case2Duration));
+
+        case2Sequence.Join(cube1.transform.DOScale(squashScale, case2Duration / 2));
+        case2Sequence.Join(cube2.transform.DOScale(stretchScale, case2Duration / 2));
+
+        case2Sequence.Append(cube1.transform.DOScale(cube1StartScale, case2Duration / 2));
+        case2Sequence.Join(cube2.transform.DOScale(cube2StartScale, case2Duration / 2));
     }
 
     private void StartCase3()
@@ -131,6 +159,15 @@ public class Scenario2 : MonoBehaviour, IUseTween
         cube2.transform.localScale = cube2StartScale;
 
         case3Sequence = DOTween.Sequence();
+
+        case3Sequence.Append(cube1.DOJump(cube1Start + Vector3.up, 1, 1, case3Duration));
+        case3Sequence.Join(cube2.DOJump(cube2Start + Vector3.up, 1, 1, case3Duration));
+
+        case3Sequence.Join(cube1.transform.DOScale(stretchScale, case3Duration / 2));
+        case3Sequence.Join(cube2.transform.DOScale(stretchScale, case3Duration / 2));
+
+        case3Sequence.Append(cube1.transform.DOScale(cube1StartScale, case3Duration / 2));
+        case3Sequence.Join(cube2.transform.DOScale(cube2StartScale, case3Duration / 2));
     }
 
     private void StartCase4()
@@ -147,6 +184,20 @@ public class Scenario2 : MonoBehaviour, IUseTween
         cube2.transform.localScale = cube2StartScale;
 
         case4Sequence = DOTween.Sequence();
+
+        case4Sequence.Append(cube1.DOJump(case4Target1.position, 2, 1, case4Duration));
+        case4Sequence.Join(cube1.transform.DOScale(stretchScale, case4Duration / 2));
+
+        case4Sequence.Append(cube1.transform.DOScale(cube1StartScale, case4Duration / 2));
+
+        case4Sequence.Append(cube2.DOMove(cube1Start, case4Duration));
+        case4Sequence.Join(cube2.transform.DOScale(squashScale, case4Duration / 2));
+
+        case4Sequence.Append(cube2.transform.DOScale(cube2StartScale, case4Duration / 2));
+
+        case4Sequence.Append(cube1.DOMove(cube1Start, case4Duration));
+        case4Sequence.Join(cube2.DOJump(case4Target2.position, 2, 1, case4Duration));
+        case4Sequence.Join(cube2.transform.DOScale(stretchScale, case4Duration / 2));
     }
 
     private void StartCase5()
@@ -163,5 +214,23 @@ public class Scenario2 : MonoBehaviour, IUseTween
         cube2.transform.localScale = cube2StartScale;
 
         case5Sequence = DOTween.Sequence();
+
+        case5Sequence.Append(cube1.DOMove(case5Target1.position, case5Duration));
+        case5Sequence.Join(cube2.DOMove(case5Target2.position, case5Duration));
+
+        case5Sequence.Join(cube1.transform.DOScale(squashScale, case5Duration / 2));
+        case5Sequence.Join(cube2.transform.DOScale(squashScale, case5Duration / 2));
+
+        case5Sequence.Append(cube1.transform.DOScale(cube1StartScale, case5Duration / 2));
+        case5Sequence.Join(cube2.transform.DOScale(cube2StartScale, case5Duration / 2));
+
+        case5Sequence.Append(cube1.DOJump(cube1.position, 2, 1, case5Duration));
+        case5Sequence.Join(cube2.DOJump(cube2.position, 2, 1, case5Duration));
+
+        case5Sequence.Join(cube1.transform.DOScale(stretchScale, case5Duration / 2));
+        case5Sequence.Join(cube2.transform.DOScale(stretchScale, case5Duration / 2));
+
+        case5Sequence.Append(cube1.transform.DOScale(cube1StartScale, case5Duration / 2));
+        case5Sequence.Join(cube2.transform.DOScale(cube2StartScale, case5Duration / 2));
     }
 }

@@ -49,7 +49,6 @@ public class ButtonScenario1 : MonoBehaviour, IInteractable, IHighlightable
 
     public void ShowHighlight(bool state)
     {
-        Debug.Log("HOLA MUNDO");
         meshRenderer.GetPropertyBlock(propertyBlock, outlineMaterialIndex);
 
         propertyBlock.SetFloat("_OutlineSize", state ? outlineWidth : 0f);
