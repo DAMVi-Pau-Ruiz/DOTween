@@ -25,16 +25,24 @@ public class Scenario1 : MonoBehaviour, IUseTween
         startScale = cubeTransform.localScale;
         startRotation = cubeTransform.rotation;
 
-        RestartJump();
+        StartJump();
     }
 
     public void PlayAnimation(int caseNumber)
     {
+        StartJump();
+    }
+
+    public void ResetAnimation()
+    {
         RestartJump();
+        jumpSequence.Kill();
     }
 
     private void StartJump()
     {
+        RestartJump();
+
         jumpSequence = DOTween.Sequence();
 
         jumpSequence.Append(cubeTransform.DORotate(new Vector3(-30, 0, 0), 0.3f));
@@ -61,7 +69,5 @@ public class Scenario1 : MonoBehaviour, IUseTween
 
         cube1RB.linearVelocity = Vector3.zero;
         cube1RB.angularVelocity = Vector3.zero;
-
-        StartJump();
     }
 }

@@ -1,11 +1,12 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class ButtonScenario1 : MonoBehaviour, IInteractable, IHighlightable
+public class ButtonScenario : MonoBehaviour, IInteractable, IHighlightable
 {
-    [SerializeField] private GameObject scenario;
+    [SerializeField] private GameObject[] scenarios;
     [SerializeField] private MeshRenderer meshRenderer;
     [SerializeField] private int caseNumber = 0;
+    [SerializeField] private bool isReset = false;
 
     [Header("Outline")]
     [SerializeField] private int outlineMaterialIndex = 1;
@@ -30,6 +31,7 @@ public class ButtonScenario1 : MonoBehaviour, IInteractable, IHighlightable
 
     public void Interact()
     {
+
         buttonTween?.Kill();
         transform.localScale = originalScale;
 
@@ -38,13 +40,22 @@ public class ButtonScenario1 : MonoBehaviour, IInteractable, IHighlightable
             animationDuration
         ).SetLoops(2, LoopType.Yoyo);
 
-
-        IUseTween tween = scenario.GetComponent<IUseTween>();
-
-        if (tween != null)
+        foreach (GameObject scenario in scenarios)
         {
-            tween.PlayAnimation(caseNumber);
+            IUseTween tween = scenario.GetComponent<IUseTween>();
+            if (tween != null)
+            {
+                if (isReset)
+                {
+                    tween.ResetAnimation();
+                }
+                else
+                {
+                    tween.PlayAnimation(caseNumber);
+                }
+            }
         }
+
     }
 
     public void ShowHighlight(bool state)

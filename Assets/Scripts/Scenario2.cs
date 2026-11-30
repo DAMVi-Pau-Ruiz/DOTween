@@ -85,6 +85,19 @@ public class Scenario2 : MonoBehaviour, IUseTween
         }
     }
 
+    public void ResetAnimation()
+    {
+        cube1.position = cube1Start;
+        cube2.position = cube2Start;
+
+        cube1.linearVelocity = Vector3.zero;
+        cube2.linearVelocity = Vector3.zero;
+
+        cube1.transform.localScale = cube1StartScale;
+        cube2.transform.localScale = cube2StartScale;
+        KillSequences();
+    }
+
     private void KillSequences()
     {
         case1Sequence.Kill();
